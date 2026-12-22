@@ -641,6 +641,7 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 name = "zerostack-adapter"
 version = "0.1.3"
 dependencies = [
+ "libc",
  "napi",
  "napi-build",
  "napi-derive",

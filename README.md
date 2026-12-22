@@ -35,6 +35,12 @@ For containerized Zigbee2MQTT, mount the package into `/app/node_modules/@smligh
 
 Native optional `adapter: "zerostack"` support in `zigbee-herdsman` is proposed upstream and not yet merged. Once merged, set `adapter: "zerostack"` with a serial `/dev/...` / `COMn` path or `tcp://host:port` without `--import`; until then, use the register hook above or `createZeroStackAdapter` directly with `zigbee-herdsman ^11.2.0`.
 
+### CC USB dongle startup
+
+On serial ports identified by USB product name as SMLIGHT SLZB-07p7 or SLZB-07p10, startup recovery is automatic. The adapter tries three SYS_PING probes 350 ms apart to allow for auto-baud. If all three time out, it deasserts DTR followed by RTS once and continues probing before normal negotiation. The entire probe is limited to ten seconds or the remaining open deadline, whichever is shorter.
+
+If USB product information is unavailable, set `ZS_CC_STARTUP=1` for compatible hardware. Set `ZS_CC_STARTUP=0` to disable detection and recovery. TCP and RTS/CTS connections skip the probe.
+
 ## Protocol Extensions & Telemetry
 
 See [docs/ZEROSTACK_EXTENSIONS.md](docs/ZEROSTACK_EXTENSIONS.md) for the wire specification of ZeroStack's opt-in host extensions (`SYS_ZS_CAPS`, extended `AF_DATA_CONFIRM`, `AF_INCOMING_MSG_ZS` with microsecond `timestamp` trailer, `SYS_ZS_DUP_STATS`, `SYS_ZS_TOPOLOGY_DUMP`, and fast backup/restore).
